@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Safe | Blush & Polish</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, sans-serif;
+      background: linear-gradient(135deg, #f9c6d8, #e9b5f0);
+      color: #3b2a33;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    a { color: #d6336c; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .logo { font-family: Georgia, serif; font-size: 26px; font-weight: bold; margin-bottom: 18px; }
+    .box {
+      width: 100%; max-width: 480px;
+      background: #fff; border-radius: 20px; padding: 36px;
+      box-shadow: 0 14px 40px rgba(0,0,0,.15);
+    }
+    h1 { font-family: Georgia, serif; text-align: center; margin-bottom: 6px; }
+    .sub { text-align: center; color: #8a7480; margin-bottom: 22px; font-size: 15px; }
+    .warn {
+      background: #fff4e5; border: 1px solid #f5c26b; color: #8a5a00;
+      padding: 10px 12px; border-radius: 10px; font-size: 13px; margin-bottom: 20px;
+    }
+    table { width: 100%; border-collapse: collapse; }
+    td { padding: 11px 6px; border-bottom: 1px solid #f3d9e2; font-size: 15px; word-break: break-all; }
+    td:first-child { color: #8a7480; width: 38%; word-break: normal; }
+    .btns { display: flex; gap: 10px; margin-top: 22px; flex-wrap: wrap; }
+    .btn {
+      flex: 1; padding: 12px; border: none; border-radius: 30px;
+      background: #d6336c; color: #fff; font-size: 15px; cursor: pointer;
+      text-align: center; min-width: 120px;
+    }
+    .btn:hover { background: #b82a5c; text-decoration: none; }
+    .btn.outline { background: transparent; color: #d6336c; border: 2px solid #d6336c; }
+    .btn.outline:hover { background: #d6336c; color: #fff; }
+    .empty { text-align: center; color: #8a7480; }
+  </style>
+</head>
+<body>
+
+  <a href="index.html" class="logo">💅 Blush & Polish</a>
+
+  <div class="box">
+    <h1>Safe</h1>
+    <p class="sub">Submitted signup details (testing only)</p>
+
+    <div id="content"></div>
+  </div>
+
+  <script>
+    const content = document.getElementById('content');
+    const data = JSON.parse(localStorage.getItem('testUser') || 'null');
+
+    if (!data) {
+      content.innerHTML = '<p class="empty">No signup data found yet.</p>' +
+        '<div class="btns"><a class="btn" href="signup.html">Go to Sign Up</a></div>';
+    } else {
+      const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+      const masked = '•'.repeat(data.password.length);
+
+      content.innerHTML = `
+        <div class="warn">⚠️ For testing only. Never store real passwords in plain text.</div>
+        <table>
+          <tr><td>First name</td><td>${esc(data.first)}</td></tr>
+          <tr><td>Last name</td><td>${esc(data.last)}</td></tr>
+          <tr><td>Email</td><td>${esc(data.email)}</td></tr>
+          <tr><td>Phone</td><td>${esc(data.phone)}</td></tr>
+          <tr><td>Speciality</td><td>${esc(data.speciality)}</td></tr>
+          <tr><td>Password</td><td id="pw">${masked}</td></tr>
+          <tr><td>Submitted</td><td>${esc(data.createdAt)}</td></tr>
+        </table>
+        <div class="btns">
+          <button class="btn outline" id="toggle">Show password</button>
+          <button class="btn outline" id="clear">Clear data</button>
+          <a class="btn" href="signup.html">Back to Sign Up</a>
+        </div>`;
+
+      let shown = false;
+      document.getElementById('toggle').addEventListener('click', (e) => {
+        shown = !shown;
+        document.getElementById('pw').textContent = shown ? data.password : masked;
+        e.target.textContent = shown ? 'Hide password' : 'Show password';
+      });
+
+      document.getElementById('clear').addEventListener('click', () => {
+        localStorage.removeItem('testUser');
+        location.reload();
+      });
+    }
+  </script>
+</body>
+</html>

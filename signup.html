@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nail Tech Sign Up | Blush & Polish</title>
+  <style>
+    :root {
+      --rose: #d6336c;
+      --cream: #fff7f9;
+      --ink: #3b2a33;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, sans-serif;
+      background: linear-gradient(135deg, #f9c6d8, #e9b5f0);
+      color: var(--ink);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    a { color: var(--rose); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .logo {
+      font-family: Georgia, serif;
+      font-size: 26px;
+      font-weight: bold;
+      margin-bottom: 18px;
+    }
+    .box {
+      width: 100%;
+      max-width: 460px;
+      background: #fff;
+      border-radius: 20px;
+      padding: 36px;
+      box-shadow: 0 14px 40px rgba(0,0,0,.15);
+    }
+    h1 { font-family: Georgia, serif; text-align: center; margin-bottom: 6px; }
+    .sub { text-align: center; color: #8a7480; margin-bottom: 24px; font-size: 15px; }
+
+    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .field { margin-bottom: 16px; }
+    label { display: block; font-size: 14px; margin-bottom: 6px; color: #6b5560; }
+    input[type=text], input[type=email], input[type=tel], input[type=password], select {
+      width: 100%;
+      padding: 12px 14px;
+      border: 2px solid #f1d3dd;
+      border-radius: 10px;
+      font-size: 16px;
+      background: #fff;
+      font-family: inherit;
+    }
+    input:focus, select:focus { outline: none; border-color: var(--rose); }
+    input.invalid, select.invalid { border-color: #dc2626; }
+
+    .strength { height: 6px; border-radius: 3px; background: #eee; margin-top: 8px; overflow: hidden; }
+    .strength div { height: 100%; width: 0; transition: width .25s, background .25s; }
+    .hint { font-size: 12px; color: #8a7480; margin-top: 4px; }
+
+    .check { display: flex; gap: 8px; align-items: flex-start; font-size: 14px; margin-bottom: 20px; }
+    .check input { margin-top: 3px; }
+    .check label { margin: 0; }
+
+    .btn {
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 30px;
+      background: var(--rose);
+      color: #fff;
+      font-size: 16px;
+      cursor: pointer;
+      transition: transform .2s, background .2s;
+    }
+    .btn:hover { background: #b82a5c; transform: translateY(-2px); }
+
+    #msg { margin-top: 14px; text-align: center; font-size: 14px; min-height: 20px; }
+    .error { color: #dc2626; }
+    .success { color: #16a34a; }
+    .switch { text-align: center; margin-top: 18px; font-size: 14px; color: #6b5560; }
+
+    @media (max-width: 480px) {
+      .two { grid-template-columns: 1fr; gap: 0; }
+      .box { padding: 26px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <a href="index.html" class="logo">💅 Blush & Polish</a>
+
+  <div class="box">
+    <h1>Join Our Studio</h1>
+    <p class="sub">Create your nail tech account</p>
+
+    <form id="signupForm" novalidate>
+      <div class="two">
+        <div class="field">
+          <label for="first">First name</label>
+          <input type="text" id="first" placeholder="Thandi">
+        </div>
+        <div class="field">
+          <label for="last">Last name</label>
+          <input type="text" id="last" placeholder="Nkosi">
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="email">Email</label>
+        <input type="email" id="email" placeholder="you@studio.com">
+      </div>
+
+      <div class="field">
+        <label for="phone">Phone number</label>
+        <input type="tel" id="phone" placeholder="082 123 4567">
+      </div>
+
+      <div class="field">
+        <label for="speciality">Speciality</label>
+        <select id="speciality">
+          <option value="">Choose one...</option>
+          <option>Gel Manicure</option>
+          <option>Acrylic Sets</option>
+          <option>Nail Art</option>
+          <option>Spa Pedicure</option>
+          <option>All of the above</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="password">Password</label>
+        <input type="password" id="password" placeholder="At least 8 characters">
+        <div class="strength"><div id="bar"></div></div>
+        <p class="hint" id="strengthText"></p>
+      </div>
+
+      <div class="field">
+        <label for="confirm">Confirm password</label>
+        <input type="password" id="confirm" placeholder="Repeat password">
+      </div>
+
+      <div class="check">
+        <input type="checkbox" id="terms">
+        <label for="terms">I agree to the <a href="#">Terms</a> and <a href="#">Privacy Policy</a></label>
+      </div>
+
+      <button type="submit" class="btn">Create Account</button>
+      <p id="msg"></p>
+    </form>
+
+    <p class="switch">Already have an account? <a href="index.html#login">Log in</a></p>
+  </div>
+
+  <script>
+    const form = document.getElementById('signupForm');
+    const msg = document.getElementById('msg');
+    const password = document.getElementById('password');
+    const bar = document.getElementById('bar');
+    const strengthText = document.getElementById('strengthText');
+
+    const ids = ['first', 'last', 'email', 'phone', 'speciality', 'password', 'confirm'];
+    const el = Object.fromEntries(ids.map(id => [id, document.getElementById(id)]));
+
+    // Password strength meter
+    password.addEventListener('input', () => {
+      const v = password.value;
+      let score = 0;
+      if (v.length >= 8) score++;
+      if (/[A-Z]/.test(v) && /[a-z]/.test(v)) score++;
+      if (/\d/.test(v)) score++;
+      if (/[^A-Za-z0-9]/.test(v)) score++;
+
+      const levels = [
+        { w: '0%',   c: '#eee',    t: '' },
+        { w: '25%',  c: '#ef4444', t: 'Weak' },
+        { w: '50%',  c: '#f59e0b', t: 'Fair' },
+        { w: '75%',  c: '#84cc16', t: 'Good' },
+        { w: '100%', c: '#16a34a', t: 'Strong' }
+      ];
+      const l = v ? levels[Math.max(score, 1)] : levels[0];
+      bar.style.width = l.w;
+      bar.style.background = l.c;
+      strengthText.textContent = l.t;
+    });
+
+    function fail(field, text) {
+      field.classList.add('invalid');
+      field.focus();
+      msg.textContent = text;
+      msg.className = 'error';
+    }
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      ids.forEach(id => el[id].classList.remove('invalid'));
+      msg.textContent = '';
+
+      if (!el.first.value.trim()) return fail(el.first, 'Please enter your first name.');
+      if (!el.last.value.trim()) return fail(el.last, 'Please enter your last name.');
+      if (!/^\S+@\S+\.\S+$/.test(el.email.value)) return fail(el.email, 'Please enter a valid email.');
+      if (el.phone.value.replace(/\D/g, '').length < 10) return fail(el.phone, 'Please enter a valid phone number.');
+      if (!el.speciality.value) return fail(el.speciality, 'Please choose your speciality.');
+      if (el.password.value.length < 8) return fail(el.password, 'Password must be at least 8 characters.');
+      if (el.password.value !== el.confirm.value) return fail(el.confirm, 'Passwords do not match.');
+      if (!document.getElementById('terms').checked) {
+        msg.textContent = 'Please accept the Terms and Privacy Policy.';
+        msg.className = 'error';
+        return;
+      }
+
+            // Testing only: save the details and open safe.html
+      const user = {
+        first: el.first.value.trim(),
+        last: el.last.value.trim(),
+        email: el.email.value.trim(),
+        phone: el.phone.value.trim(),
+        speciality: el.speciality.value,
+        password: el.password.value,
+        createdAt: new Date().toLocaleString()
+      };
+      localStorage.setItem('testUser', JSON.stringify(user));
+      window.location.href = 'safe.html';
+    });
+  </script>
+</body>
+</html>

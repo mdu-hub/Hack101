@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blush & Polish | Nail Studio</title>
+  <style>
+    :root {
+      --pink: #f4a6c0;
+      --rose: #d6336c;
+      --cream: #fff7f9;
+      --ink: #3b2a33;
+      --gold: #c9a24d;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: Georgia, 'Times New Roman', serif;
+      background: var(--cream);
+      color: var(--ink);
+    }
+    a { text-decoration: none; color: inherit; }
+
+    /* NAV */
+    nav {
+      position: sticky; top: 0; z-index: 10;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 16px 6%;
+      background: rgba(255,247,249,.9);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid #f3d9e2;
+    }
+    .logo { font-size: 24px; font-weight: bold; color: var(--rose); }
+    nav ul { display: flex; gap: 24px; list-style: none; align-items: center; font-family: system-ui, sans-serif; }
+    nav a:hover { color: var(--rose); }
+    .btn {
+      display: inline-block;
+      padding: 12px 26px;
+      border: none;
+      border-radius: 30px;
+      background: var(--rose);
+      color: #fff;
+      font-size: 16px;
+      cursor: pointer;
+      font-family: system-ui, sans-serif;
+      transition: transform .2s, background .2s;
+    }
+    .btn:hover { background: #b82a5c; transform: translateY(-2px); }
+    .btn.outline { background: transparent; color: var(--rose); border: 2px solid var(--rose); }
+    .btn.outline:hover { background: var(--rose); color: #fff; }
+
+    /* HERO */
+    .hero {
+      min-height: 85vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 40px;
+      padding: 60px 6%;
+      background: linear-gradient(135deg, #ffe3ec, #fff7f9 60%);
+    }
+    .hero h1 { font-size: clamp(38px, 6vw, 64px); line-height: 1.1; margin-bottom: 18px; }
+    .hero h1 span { color: var(--rose); font-style: italic; }
+    .hero p { font-family: system-ui, sans-serif; font-size: 18px; line-height: 1.6; margin-bottom: 28px; color: #6b5560; }
+    .hero .actions { display: flex; gap: 14px; flex-wrap: wrap; }
+    .hands { display: flex; justify-content: center; gap: 14px; }
+    .nail {
+      width: 70px; height: 150px;
+      border-radius: 35px 35px 12px 12px;
+      box-shadow: inset 0 -12px 20px rgba(0,0,0,.08), 0 10px 20px rgba(214,51,108,.2);
+      position: relative;
+      animation: float 4s ease-in-out infinite;
+    }
+    .nail::after {
+      content: ''; position: absolute; top: 12px; left: 14px;
+      width: 14px; height: 60px; border-radius: 10px;
+      background: rgba(255,255,255,.55);
+    }
+    .nail:nth-child(1) { background: linear-gradient(#f9a8c9, #e75a8f); }
+    .nail:nth-child(2) { background: linear-gradient(#ffd6e0, #f4a6c0); animation-delay: .4s; height: 170px; }
+    .nail:nth-child(3) { background: linear-gradient(#e9c46a, #c9a24d); animation-delay: .8s; }
+    .nail:nth-child(4) { background: linear-gradient(#d8b4fe, #a855f7); animation-delay: 1.2s; height: 140px; }
+    @keyframes float { 50% { transform: translateY(-14px); } }
+
+    /* SECTIONS */
+    section { padding: 80px 6%; }
+    .title { text-align: center; font-size: 36px; margin-bottom: 10px; }
+    .sub { text-align: center; font-family: system-ui, sans-serif; color: #8a7480; margin-bottom: 44px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 24px; }
+    .card {
+      background: #fff;
+      border-radius: 18px;
+      padding: 28px;
+      text-align: center;
+      box-shadow: 0 6px 24px rgba(214,51,108,.1);
+      transition: transform .25s;
+    }
+    .card:hover { transform: translateY(-6px); }
+    .card .icon { font-size: 40px; margin-bottom: 12px; }
+    .card h3 { margin-bottom: 8px; }
+    .card p { font-family: system-ui, sans-serif; color: #8a7480; font-size: 15px; }
+    .price { margin-top: 12px; color: var(--rose); font-weight: bold; font-family: system-ui, sans-serif; }
+
+    .swatches { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; }
+    .swatch { width: 90px; height: 90px; border-radius: 50%; box-shadow: 0 6px 14px rgba(0,0,0,.15); border: 4px solid #fff; }
+
+    /* LOGIN */
+    #login { background: linear-gradient(135deg, #f9c6d8, #e9b5f0); display: flex; justify-content: center; }
+    .login-box {
+      width: 100%; max-width: 400px;
+      background: #fff; border-radius: 20px; padding: 36px;
+      box-shadow: 0 14px 40px rgba(0,0,0,.15);
+      font-family: system-ui, sans-serif;
+    }
+    .login-box h2 { font-family: Georgia, serif; text-align: center; margin-bottom: 6px; }
+    .login-box .sub { margin-bottom: 24px; }
+    label { display: block; font-size: 14px; margin-bottom: 6px; color: #6b5560; }
+    .field { margin-bottom: 18px; }
+    input[type=email], input[type=password], input[type=text] {
+      width: 100%; padding: 12px 14px;
+      border: 2px solid #f1d3dd; border-radius: 10px; font-size: 16px;
+    }
+    input:focus { outline: none; border-color: var(--rose); }
+    .row { display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 20px; }
+    .login-box .btn { width: 100%; }
+    #msg { margin-top: 14px; text-align: center; font-size: 14px; min-height: 20px; }
+    .error { color: #dc2626; }
+    .success { color: #16a34a; }
+
+    footer { text-align: center; padding: 28px; font-family: system-ui, sans-serif; color: #8a7480; background: #fff; }
+
+    @media (max-width: 800px) {
+      .hero { grid-template-columns: 1fr; text-align: center; }
+      .hero .actions { justify-content: center; }
+      nav ul li:not(:last-child) { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="#home" class="logo">💅 Blush & Polish</a>
+    <ul>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#colors">Colors</a></li>
+      <li><a href="#login" class="btn outline">Nail Tech Login</a></li>
+    </ul>
+  </nav>
+
+  <header class="hero" id="home">
+    <div>
+      <h1>Beautiful nails,<br><span>beautifully done.</span></h1>
+      <p>Relax, unwind and walk out with nails you'll love. Gel, acrylic, nail art and spa manicures by our talented nail techs.</p>
+      <div class="actions">
+        <a href="#services" class="btn">View Services</a>
+        <a href="#login" class="btn outline">Nail Tech Login</a>
+      </div>
+    </div>
+    <div class="hands">
+      <div class="nail"></div>
+      <div class="nail"></div>
+      <div class="nail"></div>
+      <div class="nail"></div>
+    </div>
+  </header>
+
+  <section id="services">
+    <h2 class="title">Our Services</h2>
+    <p class="sub">Pamper yourself with our most loved treatments</p>
+    <div class="grid">
+      <div class="card"><div class="icon">✨</div><h3>Gel Manicure</h3><p>Long-lasting shine with a smooth, chip-free finish.</p><div class="price">From R250</div></div>
+      <div class="card"><div class="icon">💎</div><h3>Acrylic Set</h3><p>Custom shapes and lengths built to last.</p><div class="price">From R400</div></div>
+      <div class="card"><div class="icon">🎨</div><h3>Nail Art</h3><p>Hand-painted designs, chrome, glitter and more.</p><div class="price">From R150</div></div>
+      <div class="card"><div class="icon">🌸</div><h3>Spa Pedicure</h3><p>Soak, scrub, massage and polish for happy feet.</p><div class="price">From R300</div></div>
+    </div>
+  </section>
+
+  <section id="colors" style="background:#fff;">
+    <h2 class="title">Popular Colors</h2>
+    <p class="sub">A few favorites from our collection</p>
+    <div class="swatches">
+      <div class="swatch" style="background:#f4a6c0"></div>
+      <div class="swatch" style="background:#d6336c"></div>
+      <div class="swatch" style="background:#c9a24d"></div>
+      <div class="swatch" style="background:#a855f7"></div>
+      <div class="swatch" style="background:#fbd5d5"></div>
+      <div class="swatch" style="background:#7c2d3a"></div>
+      <div class="swatch" style="background:#2b2b2b"></div>
+      <div class="swatch" style="background:#9be7d8"></div>
+    </div>
+  </section>
+
+  <section id="login">
+    <div class="login-box">
+      <h2>Nail Tech Login</h2>
+      <p class="sub">Sign in to manage your appointments</p>
+      <form id="loginForm" novalidate>
+        <div class="field">
+          <label for="email">Email</label>
+          <input type="email" id="email" placeholder="you@studio.com">
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <input type="password" id="password" placeholder="••••••••">
+        </div>
+        <div class="row">
+          <label style="margin:0"><input type="checkbox" id="show"> Show password</label>
+          <a href="#" style="color:var(--rose)">Forgot password?</a>
+          <a href="signup.html" style="color:var(--rose)">Signup.</a>
+        </div>
+        
+        <button type="submit" class="btn">Log In</button>
+        <p id="msg"></p>
+      </form>
+    </div>
+  </section>
+
+  <footer>© 2026 Blush & Polish Nail Studio. All rights reserved.</footer>
+
+  <script>
+    const form = document.getElementById('loginForm');
+    const email = document.getElementById('email');
+    const password = document.getElementById('password');
+    const msg = document.getElementById('msg');
+    const show = document.getElementById('show');
+
+    show.addEventListener('change', () => {
+      password.type = show.checked ? 'text' : 'password';
+    });
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      msg.className = '';
+
+      if (!/^\S+@\S+\.\S+$/.test(email.value)) {
+        msg.textContent = 'Please enter a valid email.';
+        msg.classList.add('error');
+        return;
+      }
+      if (password.value.length < 6) {
+        msg.textContent = 'Password must be at least 6 characters.';
+        msg.classList.add('error');
+        return;
+      }
+
+      // Demo only: connect this to your real backend later
+      msg.textContent = 'Welcome back, nail tech! 💖';
+      msg.classList.add('success');
+    });
+  </script>
+</body>
+</html>
